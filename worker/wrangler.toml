@@ -11,10 +11,9 @@ CORS_ORIGIN = "https://fleetops-frontend.pages.dev"
 JWT_EXPIRES_IN = "7d"
 
 # Cloudflare D1 (SQLite) binding.
-# Create the DB with:  wrangler d1 create fleetops
-# then paste the printed database_id below.
+# Base D1 de producción (id no secreto; lo usan wrangler deploy y migrations).
 [[d1_databases]]
 binding = "DB"
 database_name = "fleetops"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "31ee9199-4ea2-44d1-9408-c6bbdb14e448"
 migrations_dir = "migrations"
