@@ -1,0 +1,19 @@
+name = "fleetops-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-secret runtime variables.
+# Secrets (JWT_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, SEED_TOKEN)
+# must be set with: wrangler secret put <NAME>
+[vars]
+CORS_ORIGIN = "https://fleetops-frontend.pages.dev"
+JWT_EXPIRES_IN = "7d"
+
+# Cloudflare D1 (SQLite) binding.
+# Base D1 de producción (id no secreto; lo usan wrangler deploy y migrations).
+[[d1_databases]]
+binding = "DB"
+database_name = "fleetops"
+database_id = "31ee9199-4ea2-44d1-9408-c6bbdb14e448"
+migrations_dir = "migrations"
